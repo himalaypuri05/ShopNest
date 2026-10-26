@@ -231,7 +231,7 @@ const AdminOrders = () => {
 
                       <td style={tdStyle}>
                         <strong style={{ color: "#f97316", fontSize: "1.05rem" }}>
-                          ${(order.totalAmount || 0).toFixed(2)}
+                          ₹{(order.totalAmount || 0).toFixed(2)}
                         </strong>
                         <div style={{ fontSize: "0.78rem", color: "#71717a" }}>
                           {order.items?.length || 0} items
@@ -383,11 +383,11 @@ const AdminOrders = () => {
                                           {prod.name || "Product Item"}
                                         </p>
                                         <p style={{ color: "#71717a", fontSize: "0.8rem", margin: 0 }}>
-                                          Qty: {it.qty} × ${(it.price || 0).toFixed(2)}
+                                          Qty: {it.qty} × ₹{(it.price || 0).toFixed(2)}
                                         </p>
                                       </div>
                                       <span style={{ color: "#f97316", fontWeight: "600", fontSize: "0.9rem" }}>
-                                        ${((it.price || 0) * it.qty).toFixed(2)}
+                                        ₹{((it.price || 0) * it.qty).toFixed(2)}
                                       </span>
                                     </div>
                                   );

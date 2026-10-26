@@ -148,7 +148,7 @@ const OrderSuccess = () => {
                   <span>
                     {it.productId?.name || "Product"} × {it.qty}
                   </span>
-                  <span style={{ color: "#fff", fontWeight: "500" }}>${((it.price || 0) * it.qty).toFixed(2)}</span>
+                  <span style={{ color: "#fff", fontWeight: "500" }}>₹{((it.price || 0) * it.qty).toFixed(2)}</span>
                 </div>
               ))}
             </div>
@@ -168,7 +168,7 @@ const OrderSuccess = () => {
         >
           <span style={{ color: "#fff", fontWeight: "600" }}>Total Amount:</span>
           <span style={{ color: "#f97316", fontSize: "1.3rem", fontWeight: "700" }}>
-            ${(totalAmount || order?.totalAmount || 0).toFixed(2)}
+            ₹{(totalAmount || order?.totalAmount || 0).toFixed(2)}
           </span>
         </div>
       </div>

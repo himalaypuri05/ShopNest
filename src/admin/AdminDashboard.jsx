@@ -80,12 +80,12 @@ const AdminDashboard = () => {
                 <div style={numberStyle}>{stats.totalProducts ?? 0}</div>
               </div>
               <div style={cardStyle}>
-                <h4 style={{ color: '#a1a1aa', fontSize: '1rem'}}>Total Users</h4>
-                <div style={numberStyle}>{stats.totalUsers ?? 0}</div>
+                <h4 style={{ color: ' <div style={numberStyle}>{stats.totalUsers ?? 0}</div>#a1a1aa', fontSize: '1rem'}}>Total Users</h4>
+               
               </div>
               <div style={cardStyle}>
                 <h4 style={{ color: '#a1a1aa', fontSize: '1rem'}}>Total Revenue</h4>
-                <div style={numberStyle}>${stats.totalRevenue ?? 0}</div>
+                <div style={numberStyle}>₹{stats.totalRevenue ?? 0}</div>
               </div>            
            </div>
         ) : (

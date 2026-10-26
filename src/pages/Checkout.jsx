@@ -851,10 +851,10 @@ const Checkout = () => {
               {loading
                 ? "Processing Your Order..."
                 : paymentMethod === "COD"
-                ? `Place Cash on Delivery Order ($${totalPrice.toFixed(2)})`
+                ? `Place Cash on Delivery Order (₹${totalPrice.toFixed(2)})`
                 : paymentMethod === "TestCard"
-                ? `Complete Instant Test Order ($${totalPrice.toFixed(2)})`
-                : `Proceed to Razorpay ($${totalPrice.toFixed(2)})`}
+                ? `Complete Instant Test Order (₹${totalPrice.toFixed(2)})`
+                : `Proceed to Razorpay (₹${totalPrice.toFixed(2)})`}
             </button>
           </div>
         </div>
@@ -941,11 +941,11 @@ const Checkout = () => {
                         {item.name}
                       </p>
                       <p style={{ color: "#a1a1aa", fontSize: "0.85rem", margin: 0 }}>
-                        {qty} × ${(item.price || 0).toFixed(2)}
+                        {qty} × ₹{(item.price || 0).toFixed(2)}
                       </p>
                     </div>
                     <span style={{ color: "#f97316", fontWeight: "700", fontSize: "1rem" }}>
-                      ${((item.price || 0) * qty).toFixed(2)}
+                      ₹{((item.price || 0) * qty).toFixed(2)}
                     </span>
                   </div>
                 );
@@ -958,7 +958,7 @@ const Checkout = () => {
             <div style={{ display: "flex", flexDirection: "column", gap: "12px", color: "#a1a1aa" }}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <span>Subtotal:</span>
-                <span style={{ color: "#fff" }}>${totalPrice.toFixed(2)}</span>
+                <span style={{ color: "#fff" }}>₹{totalPrice.toFixed(2)}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <span>Estimated Shipping:</span>
@@ -966,7 +966,7 @@ const Checkout = () => {
               </div>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <span>Estimated Taxes:</span>
-                <span style={{ color: "#fff" }}>$0.00</span>
+                <span style={{ color: "#fff" }}>₹0.00</span>
               </div>
             </div>
 
@@ -984,7 +984,7 @@ const Checkout = () => {
             >
               <span>Total Due:</span>
               <span style={{ color: "#f97316", fontSize: "1.5rem" }}>
-                ${totalPrice.toFixed(2)}
+                ₹{totalPrice.toFixed(2)}
               </span>
             </div>
 

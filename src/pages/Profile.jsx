@@ -320,7 +320,7 @@ const Profile = () => {
                         TOTAL
                       </span>
                       <strong style={{ color: "#f97316", fontSize: "1rem" }}>
-                        ${(order.totalAmount || 0).toFixed(2)}
+                        ₹{(order.totalAmount || 0).toFixed(2)}
                       </strong>
                     </div>
 
@@ -381,11 +381,11 @@ const Profile = () => {
                               {prod.name || "Product"}
                             </p>
                             <p style={{ color: "#a1a1aa", fontSize: "0.85rem", margin: 0 }}>
-                              Qty: {item.qty} × ${(item.price || 0).toFixed(2)}
+                              Qty: {item.qty} × ₹{(item.price || 0).toFixed(2)}
                             </p>
                           </div>
                           <span style={{ color: "#fff", fontWeight: "600" }}>
-                            ${((item.price || 0) * item.qty).toFixed(2)}
+                            ₹{((item.price || 0) * item.qty).toFixed(2)}
                           </span>
                         </div>
                       );

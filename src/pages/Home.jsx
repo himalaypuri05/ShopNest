@@ -81,7 +81,7 @@ const Home = () => {
           <div className="feature-icon">🚚</div>
           <div>
             <div className="feature-title">Fast & Free Shipping</div>
-            <p className="feature-desc">On orders over $50 across India</p>
+            <p className="feature-desc">On orders over ₹499 across India</p>
           </div>
         </div>
 
@@ -104,7 +104,7 @@ const Home = () => {
         <div className="feature-box">
           <div className="feature-icon">🔄</div>
           <div>
-            <div className="feature-title">Easy 30-Day Returns</div>
+            <div className="feature-title">Easy 7-Day Returns</div>
             <p className="feature-desc">Hassle-free replacement policy</p>
           </div>
         </div>

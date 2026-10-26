@@ -28,7 +28,7 @@ const ProductCard = ({ product }) => {
           {product?.name}
         </h3>
         <p className="product-price">
-          ${typeof product?.price === "number" ? product.price.toFixed(2) : "0.00"}
+          ₹{typeof product?.price === "number" ? product.price.toFixed(2) : "0.00"}
         </p>
         <Link to={`/product/${product?._id}`} className="product-link">
           View Details →

@@ -169,7 +169,7 @@ const ProductDetail = () => {
           <h2>{product.name}</h2>
 
           <div className="detail-price">
-            ${typeof product.price === "number" ? product.price.toFixed(2) : product.price}
+            ₹{typeof product.price === "number" ? product.price.toFixed(2) : product.price}
           </div>
 
           <div style={{ marginBottom: "25px" }}>

@@ -55,7 +55,7 @@ const Cart = () => {
                   <div style={{ flexGrow: 1 }}>
                     <h3 style={{ fontSize: '1.1rem', color: '#fff', marginBottom: '6px' }}>{item.name}</h3>
                     <p style={{ color: '#a1a1aa', fontSize: '0.9rem' }}>
-                      ${(item.price || 0).toFixed(2)} each
+                      ₹{(item.price || 0).toFixed(2)} each
                     </p>
                   </div>
 
@@ -131,7 +131,7 @@ const Cart = () => {
 
                   <div style={{ textAlign: 'right', minWidth: '80px' }}>
                     <p style={{ color: '#f97316', fontWeight: 'bold', fontSize: '1.1rem' }}>
-                      ${((item.price || 0) * (item.qty || 1)).toFixed(2)}
+                      ₹{((item.price || 0) * (item.qty || 1)).toFixed(2)}
                     </p>
                   </div>
 
@@ -181,7 +181,7 @@ const Cart = () => {
             <h2 style={{ fontSize: '1.3rem', marginBottom: '20px', color: '#fff' }}>Order Summary</h2>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', color: '#a1a1aa' }}>
               <span>Items ({cartItems.length}):</span>
-              <span>${subtotal.toFixed(2)}</span>
+              <span>₹{subtotal.toFixed(2)}</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px', color: '#a1a1aa' }}>
               <span>Shipping:</span>
@@ -199,7 +199,7 @@ const Cart = () => {
               }}
             >
               <span>Total:</span>
-              <span style={{ color: '#f97316' }}>${subtotal.toFixed(2)}</span>
+              <span style={{ color: '#f97316' }}>₹{subtotal.toFixed(2)}</span>
             </div>
             <button
               onClick={() => navigate('/checkout')}
