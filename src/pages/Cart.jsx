@@ -1,7 +1,12 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
-import { removeFromCart, clearCart } from '../redux/cartSlice';
+import {
+  removeFromCart,
+  clearCart,
+  incrementQuantity,
+  decrementQuantity,
+} from '../redux/cartSlice';
 
 const Cart = () => {
   const dispatch = useDispatch();
@@ -49,12 +54,90 @@ const Cart = () => {
                   />
                   <div style={{ flexGrow: 1 }}>
                     <h3 style={{ fontSize: '1.1rem', color: '#fff', marginBottom: '6px' }}>{item.name}</h3>
-                    <p style={{ color: '#f97316', fontWeight: 'bold' }}>
-                      ${(item.price || 0).toFixed(2)} {item.qty > 1 && `× ${item.qty}`}
+                    <p style={{ color: '#a1a1aa', fontSize: '0.9rem' }}>
+                      ${(item.price || 0).toFixed(2)} each
                     </p>
                   </div>
+
+                  {/* Quantity Controls (+ and -) */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      background: '#27272a',
+                      borderRadius: '8px',
+                      border: '1px solid #3f3f46',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => dispatch(decrementQuantity(id))}
+                      title="Decrease quantity"
+                      style={{
+                        background: 'transparent',
+                        color: '#fff',
+                        border: 'none',
+                        width: '32px',
+                        height: '32px',
+                        cursor: 'pointer',
+                        fontSize: '1.2rem',
+                        fontWeight: 'bold',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        transition: 'background 0.2s',
+                      }}
+                      onMouseEnter={(e) => (e.currentTarget.style.background = '#3f3f46')}
+                      onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+                    >
+                      −
+                    </button>
+                    <span
+                      style={{
+                        minWidth: '32px',
+                        textAlign: 'center',
+                        color: '#fff',
+                        fontWeight: 'bold',
+                        fontSize: '0.95rem',
+                      }}
+                    >
+                      {item.qty || 1}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => dispatch(incrementQuantity(id))}
+                      title="Increase quantity"
+                      style={{
+                        background: 'transparent',
+                        color: '#fff',
+                        border: 'none',
+                        width: '32px',
+                        height: '32px',
+                        cursor: 'pointer',
+                        fontSize: '1.2rem',
+                        fontWeight: 'bold',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        transition: 'background 0.2s',
+                      }}
+                      onMouseEnter={(e) => (e.currentTarget.style.background = '#3f3f46')}
+                      onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <div style={{ textAlign: 'right', minWidth: '80px' }}>
+                    <p style={{ color: '#f97316', fontWeight: 'bold', fontSize: '1.1rem' }}>
+                      ${((item.price || 0) * (item.qty || 1)).toFixed(2)}
+                    </p>
+                  </div>
+
                   <button
                     onClick={() => dispatch(removeFromCart(id))}
+                    title="Remove item"
                     style={{
                       background: '#ef4444',
                       color: '#fff',
@@ -119,7 +202,7 @@ const Cart = () => {
               <span style={{ color: '#f97316' }}>${subtotal.toFixed(2)}</span>
             </div>
             <button
-              onClick={() => navigate('/login')}
+              onClick={() => navigate('/checkout')}
               className="btn"
               style={{ width: '100%', padding: '14px', fontSize: '1rem', cursor: 'pointer' }}
             >

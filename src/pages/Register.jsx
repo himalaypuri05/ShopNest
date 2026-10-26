@@ -40,7 +40,7 @@ const Register = () => {
         },
         body: JSON.stringify({
           name: name.trim(),
-          email: email.trim(),
+          email: email.trim().toLowerCase(),
           password,
         }),
       });

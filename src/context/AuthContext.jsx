@@ -15,15 +15,21 @@ export const AuthProvider = ({ children }) => {
   const login = (userData) => {
     setUser(userData);
     localStorage.setItem("userInfo", JSON.stringify(userData));
+    if (userData?.token) {
+      localStorage.setItem("token", userData.token);
+    }
   };
 
   const logout = () => {
     setUser(null);
     localStorage.removeItem("userInfo");
+    localStorage.removeItem("token");
   };
 
+  const token = user?.token || localStorage.getItem("token");
+
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, token, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
