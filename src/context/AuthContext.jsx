@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect } from "react";
+import { apiUrl } from "../utils/api";
 
 export const AuthContext = createContext();
 
@@ -11,6 +12,31 @@ export const AuthProvider = ({ children }) => {
       return null;
     }
   });
+
+  const token = user?.token || localStorage.getItem("token");
+
+  useEffect(() => {
+    const savedToken = token || localStorage.getItem("token");
+    if (!savedToken) return;
+
+    fetch(apiUrl("/api/auth/me"), {
+      headers: { Authorization: `Bearer ${savedToken}` },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data._id) {
+          setUser((prev) => {
+            const updated = { ...prev, ...data, token: savedToken };
+            localStorage.setItem("userInfo", JSON.stringify(updated));
+            return updated;
+          });
+        }
+      })
+      .catch((err) => {
+        // silent fail if server is waking up
+        console.warn("Auth sync check failed:", err.message);
+      });
+  }, []);
 
   const login = (userData) => {
     setUser(userData);
@@ -25,8 +51,6 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem("userInfo");
     localStorage.removeItem("token");
   };
-
-  const token = user?.token || localStorage.getItem("token");
 
   return (
     <AuthContext.Provider value={{ user, token, login, logout }}>
