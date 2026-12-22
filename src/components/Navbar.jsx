@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { useSelector } from "react-redux";
 import "../styles/navbar.css";
@@ -8,6 +8,7 @@ const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
   const cartItems = useSelector((state) => state.cart?.cartItems || []);
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const totalCartCount = cartItems.reduce(
@@ -20,6 +21,8 @@ const Navbar = () => {
     navigate("/login");
   };
 
+  const isActive = (path) => location.pathname === path;
+
   return (
     <nav className="navbar">
       <div className="navbar-container">
@@ -30,34 +33,56 @@ const Navbar = () => {
               src="/shopNest.jpg"
               alt="ShopNest"
               style={{
-                height: "38px",
-                width: "38px",
+                height: "40px",
+                width: "40px",
                 borderRadius: "50%",
                 objectFit: "cover",
                 border: "2px solid #f97316",
+                boxShadow: "0 0 15px rgba(249, 115, 22, 0.4)",
               }}
             />
-            <span style={{ color: "#fff", fontWeight: "800", fontSize: "1.45rem", letterSpacing: "-0.5px" }}>
-              ShopNest
+            <span style={{ color: "#fff", fontWeight: "800", fontSize: "1.5rem", letterSpacing: "-0.5px" }}>
+              Shop<span style={{ color: "#f97316" }}>Nest</span>
             </span>
           </Link>
         </div>
 
+        {/* Mobile Hamburger Toggle */}
+        <button
+          className="navbar-toggle"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle navigation"
+          type="button"
+        >
+          <span className={`bar ${mobileMenuOpen ? "open" : ""}`}></span>
+          <span className={`bar ${mobileMenuOpen ? "open" : ""}`}></span>
+          <span className={`bar ${mobileMenuOpen ? "open" : ""}`}></span>
+        </button>
+
         {/* Links */}
         <ul className={`navbar-links ${mobileMenuOpen ? "open" : ""}`}>
           <li>
-            <Link to="/" onClick={() => setMobileMenuOpen(false)}>
+            <Link
+              to="/"
+              className={isActive("/") ? "active" : ""}
+              onClick={() => setMobileMenuOpen(false)}
+            >
               Home
             </Link>
           </li>
           <li>
-            <Link to="/shop" onClick={() => setMobileMenuOpen(false)}>
+            <Link
+              to="/shop"
+              className={isActive("/shop") ? "active" : ""}
+              onClick={() => setMobileMenuOpen(false)}
+            >
               Shop
             </Link>
           </li>
           <li>
             <Link
               to="/cart"
+              className={isActive("/cart") ? "active" : ""}
               onClick={() => setMobileMenuOpen(false)}
               style={{ display: "flex", alignItems: "center", gap: "6px" }}
             >
@@ -87,6 +112,7 @@ const Navbar = () => {
               <li>
                 <Link
                   to="/profile"
+                  className={isActive("/profile") ? "active" : ""}
                   onClick={() => setMobileMenuOpen(false)}
                   style={{ display: "flex", alignItems: "center", gap: "8px" }}
                 >

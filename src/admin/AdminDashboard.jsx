@@ -70,47 +70,127 @@ const AdminDashboard = () => {
         >Welcome back, <span style={{color: '#fff'}}>{user?.name}</span></p>
              
        {stats ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px,1fr))', gap: '20px'}}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px'}}>
               <div style={cardStyle}>
-                <h4 style={{ color: '#a1a1aa', fontSize: '1rem'}}>Total Orders</h4>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <h4 style={{ color: '#a1a1aa', fontSize: '0.95rem', margin: 0 }}>Total Orders</h4>
+                  <span style={{ fontSize: '1.4rem' }}>📋</span>
+                </div>
                 <div style={numberStyle}>{stats.totalOrders ?? 0}</div>
+                <span style={{ fontSize: '0.8rem', color: '#10b981' }}>Live orders database</span>
               </div>
+
               <div style={cardStyle}>
-                <h4 style={{ color: '#a1a1aa', fontSize: '1rem'}}>Total Products</h4>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <h4 style={{ color: '#a1a1aa', fontSize: '0.95rem', margin: 0 }}>Total Products</h4>
+                  <span style={{ fontSize: '1.4rem' }}>📦</span>
+                </div>
                 <div style={numberStyle}>{stats.totalProducts ?? 0}</div>
+                <span style={{ fontSize: '0.8rem', color: '#f97316' }}>Active catalog items</span>
               </div>
+
               <div style={cardStyle}>
-                <h4 style={{ color: ' <div style={numberStyle}>{stats.totalUsers ?? 0}</div>#a1a1aa', fontSize: '1rem'}}>Total Users</h4>
-               
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <h4 style={{ color: '#a1a1aa', fontSize: '0.95rem', margin: 0 }}>Total Users</h4>
+                  <span style={{ fontSize: '1.4rem' }}>👥</span>
+                </div>
+                <div style={numberStyle}>{stats.totalUsers ?? 0}</div>
+                <span style={{ fontSize: '0.8rem', color: '#60a5fa' }}>Registered accounts</span>
               </div>
+
               <div style={cardStyle}>
-                <h4 style={{ color: '#a1a1aa', fontSize: '1rem'}}>Total Revenue</h4>
-                <div style={numberStyle}>₹{stats.totalRevenue ?? 0}</div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <h4 style={{ color: '#a1a1aa', fontSize: '0.95rem', margin: 0 }}>Total Revenue</h4>
+                  <span style={{ fontSize: '1.4rem' }}>💰</span>
+                </div>
+                <div style={{ ...numberStyle, color: '#10b981' }}>₹{stats.totalRevenue ?? 0}</div>
+                <span style={{ fontSize: '0.8rem', color: '#10b981' }}>Gross revenue settled</span>
               </div>            
            </div>
         ) : (
-            <div style={{ textAlign: 'center', margin: '50px 0', color: '#f97316'}}
-            >Loading metrics...</div>
+            <div style={{ textAlign: 'center', margin: '50px 0', color: '#f97316', fontSize: '1.1rem' }}>
+              Loading metrics...
+            </div>
         )}
         
-        <div style={{ marginTop: '40px', padding: '30px', background: '#18181b',
-        borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)',}}>
-          <h3 style={{ marginbottom: '25px', color: '#f97316'}}>Administrative
-          Controls</h3>
-          <div style={{display: 'flex', gap: '20px', flexWrap: 'wrap'}}>
-            <button className="btn" onClick={() => navigate('/admin/add-product')}>
-              ➕ Add Product
+        {/* Quick Management Hub */}
+        <div style={{
+          marginTop: '35px',
+          padding: '30px',
+          background: '#141416',
+          borderRadius: '16px',
+          border: '1px solid rgba(255,255,255,0.08)',
+          boxShadow: '0 8px 30px rgba(0,0,0,0.4)',
+        }}>
+          <h3 style={{ marginBottom: '20px', color: '#fff', fontSize: '1.25rem', fontWeight: '700' }}>
+            Administrative Controls
+          </h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
+            <button
+              className="btn"
+              onClick={() => navigate('/admin/add-product')}
+              style={{ padding: '16px', fontSize: '0.95rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+            >
+              ➕ Add New Product
             </button>
-            <button className="btn" onClick={() => navigate('/admin/products')} style={{
-              background: '#3f3f46'}}>
+            <button
+              onClick={() => navigate('/admin/products')}
+              style={{
+                background: '#27272a',
+                color: '#fff',
+                border: '1px solid #3f3f46',
+                borderRadius: '8px',
+                padding: '16px',
+                fontSize: '0.95rem',
+                cursor: 'pointer',
+                fontWeight: '600',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                transition: 'all 0.2s ease',
+              }}
+            >
               📦 Manage Products
             </button>
-            <button className="btn" onClick={() => navigate('/admin/orders')} style={{
-              background: '#3f3f46'}}>
-              📋 Manage Orders
+            <button
+              onClick={() => navigate('/admin/orders')}
+              style={{
+                background: '#27272a',
+                color: '#fff',
+                border: '1px solid #3f3f46',
+                borderRadius: '8px',
+                padding: '16px',
+                fontSize: '0.95rem',
+                cursor: 'pointer',
+                fontWeight: '600',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              📋 Customer Orders
             </button>
-            <button className="btn" onClick={() => navigate('/admin/users')} style={{
-              background: '#3f3f46'}}>
+            <button
+              onClick={() => navigate('/admin/users')}
+              style={{
+                background: '#27272a',
+                color: '#fff',
+                border: '1px solid #3f3f46',
+                borderRadius: '8px',
+                padding: '16px',
+                fontSize: '0.95rem',
+                cursor: 'pointer',
+                fontWeight: '600',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                transition: 'all 0.2s ease',
+              }}
+            >
               👥 Users Directory
             </button>
          </div>

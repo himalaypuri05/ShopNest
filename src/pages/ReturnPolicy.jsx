@@ -1,63 +1,96 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const textualStyle = {
-    maxWidth: '900px',
-    margin: '0 auto',
-    padding: '40px',
-    background: '#18181b',
-    borderRadius: '16px',
-    border: '1px solid rgba(255, 255, 255, 0.05)',
-    lineHeight: '1.8',
-    color: '#a1a1aa'
+  maxWidth: "900px",
+  margin: "40px auto",
+  padding: "44px",
+  background: "#141416",
+  borderRadius: "16px",
+  border: "1px solid rgba(255, 255, 255, 0.08)",
+  boxShadow: "0 10px 40px rgba(0, 0, 0, 0.5)",
+  lineHeight: "1.8",
+  color: "#a1a1aa",
 };
 
 const ReturnPolicy = () => {
-    return (
-        <div style={textualStyle}>
-            <h2 style={{ color: '#fff', marginBottom: '20px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '15px' }}>
-                Return & Refund Policy
-            </h2>
+  return (
+    <div style={textualStyle}>
+      <div style={{ marginBottom: "20px" }}>
+        <Link to="/" style={{ color: "#f97316", textDecoration: "none", fontSize: "0.95rem" }}>
+          ← Back to Store Home
+        </Link>
+      </div>
 
-            <p style={{ marginBottom: '20px' }}>
-                At ShopNest we proudly stand behind the quality of our merchandise. If for any
-                reason you are completely disastifid with your purchase, you may securely
-                initiate a return within 30 days of receiving your order.
-            </p>
+      <h1
+        style={{
+          color: "#fff",
+          fontSize: "2.2rem",
+          marginBottom: "16px",
+          borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+          paddingBottom: "16px",
+        }}
+      >
+        Return & Refund Policy
+      </h1>
 
-            <h4 style={{ color: '#f97316', marginTop: '25px', marginBottom: '10px' }}>1.
-                Eligibility for Returns</h4>
-            <p style={{ marginBottom: '15px' }}>
-                To be eligible for a return, the item must be completely unused, housed in the
-                same absolute condition that it was received, and maintained within its original
-                factory packaging. Receipts or proof of purchase mappings sre strictly required.
-            </p>
+      <p style={{ fontSize: "1.05rem", color: "#d4d4d8", marginBottom: "24px" }}>
+        At ShopNest, we stand firmly behind the quality of every product in our catalog. If for any reason
+        you are not completely satisfied with your purchase, you may initiate a return or replacement within
+        7 days of order delivery.
+      </p>
 
-            <h4 style={{ color: "#f97316", marginTop: "25px", marginBottom: '10px' }}>2. Refund
-                Processing</h4>
-            <p style={{ marginBottom: '15px' }}>
-                Once your return is physically received and internally inspected, an innediate
-                email protocol willl fire notifying you of the approval status. Approved refunds
-                will cleanly propagate to your original designated Razorpay gateway  endpoint
-                within 5-7 business working days naturally.
-            </p>
-
-            <h4 style={{ color: '#f97316', marginTop: '25px', marginBottom: '10px' }}>3.
-                Exempted Output Goods </h4>
-            <p style={{ marginBottom: '15px' }}>
-                Certain explicit categories such as perishable items, custom software, digital
-                media, or physically tampered items are heavily restricted and do not qualify for
-                any standard refund sequence.
-            </p>
-
-            <h4 style={{ color: '#f97316', marginTop: '25px', marginBottom: '10px' }}>4.
-                Shipping Transit Costs</h4>
-                <p>
-                    You will actively remain strictly responsible for covering your own outbound 
-                    logistical shipping rates associated with returning the items. Restocking fees may 
-                    conditionally apply.
-                </p>
+      <div style={{ display: "flex", flexDirection: "column", gap: "24px", marginTop: "30px" }}>
+        <div style={{ background: "#18181b", padding: "24px", borderRadius: "12px", border: "1px solid #27272a" }}>
+          <h3 style={{ color: "#f97316", margin: "0 0 10px 0", fontSize: "1.15rem" }}>
+            1. Eligibility for Returns
+          </h3>
+          <p style={{ margin: 0, fontSize: "0.95rem" }}>
+            To qualify for a return or replacement, the item must be unused, in the same pristine condition
+            as received, and in its original retail packaging with tags and warranty seals intact. Proof of
+            purchase or order number is required.
+          </p>
         </div>
-    );
+
+        <div style={{ background: "#18181b", padding: "24px", borderRadius: "12px", border: "1px solid #27272a" }}>
+          <h3 style={{ color: "#f97316", margin: "0 0 10px 0", fontSize: "1.15rem" }}>
+            2. Refund Processing Timeframe
+          </h3>
+          <p style={{ margin: 0, fontSize: "0.95rem" }}>
+            Once your returned package is received and inspected at our fulfillment center, an automated email
+            confirmation is issued. Approved refunds are credited directly to your original payment method
+            within 5–7 business days. For Cash on Delivery orders, refunds are issued via direct UPI or bank transfer.
+          </p>
+        </div>
+
+        <div style={{ background: "#18181b", padding: "24px", borderRadius: "12px", border: "1px solid #27272a" }}>
+          <h3 style={{ color: "#f97316", margin: "0 0 10px 0", fontSize: "1.15rem" }}>
+            3. Non-Returnable Items
+          </h3>
+          <p style={{ margin: 0, fontSize: "0.95rem" }}>
+            Certain categories such as perishable goods, digital downloads, custom software keys, and intimate
+            apparel are exempt from standard returns due to hygiene and software licensing policies.
+          </p>
+        </div>
+
+        <div style={{ background: "#18181b", padding: "24px", borderRadius: "12px", border: "1px solid #27272a" }}>
+          <h3 style={{ color: "#f97316", margin: "0 0 10px 0", fontSize: "1.15rem" }}>
+            4. Hassle-Free Exchange
+          </h3>
+          <p style={{ margin: 0, fontSize: "0.95rem" }}>
+            Received a damaged or defective item? We provide free doorstep pickups and express replacements
+            at zero additional shipping charge.
+          </p>
+        </div>
+      </div>
+
+      <div style={{ marginTop: "36px", textAlign: "center" }}>
+        <Link to="/shop" className="btn" style={{ padding: "12px 28px" }}>
+          Continue Shopping 🛍️
+        </Link>
+      </div>
+    </div>
+  );
 };
 
 export default ReturnPolicy;
