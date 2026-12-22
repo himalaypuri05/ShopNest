@@ -150,7 +150,7 @@ const Navbar = () => {
       <div className="navbar-container">
         {/* Brand & Backend Connectivity Status */}
         <div className="navbar-brand">
-          <Link to="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
+          <Link to={user ? "/" : "/login"} style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
             <img
               src="/shopNest.jpg"
               alt="ShopNest"
