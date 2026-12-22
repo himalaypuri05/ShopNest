@@ -22,7 +22,13 @@ export const AuthProvider = ({ children }) => {
     fetch(apiUrl("/api/auth/me"), {
       headers: { Authorization: `Bearer ${savedToken}` },
     })
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        if (res.status === 401) {
+          logout();
+          return null;
+        }
+        return res.ok ? res.json() : null;
+      })
       .then((data) => {
         if (data && data._id) {
           setUser((prev) => {

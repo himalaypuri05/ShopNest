@@ -142,6 +142,8 @@ const Navbar = () => {
   };
 
   const isActive = (path) => location.pathname === path;
+  const isLoginPage = location.pathname === "/login";
+  const isRegisterPage = location.pathname === "/register";
 
   return (
     <nav className="navbar">
@@ -195,54 +197,54 @@ const Navbar = () => {
 
         {/* Links */}
         <ul className={`navbar-links ${mobileMenuOpen ? "open" : ""}`}>
-          <li>
-            <Link
-              to="/"
-              className={isActive("/") ? "active" : ""}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link
-              to="/shop"
-              className={isActive("/shop") ? "active" : ""}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Shop
-            </Link>
-          </li>
-          <li>
-            <Link
-              to="/cart"
-              className={isActive("/cart") ? "active" : ""}
-              onClick={() => setMobileMenuOpen(false)}
-              style={{ display: "flex", alignItems: "center", gap: "6px" }}
-            >
-              <span>Cart</span>
-              {totalCartCount > 0 && (
-                <span
-                  style={{
-                    background: "linear-gradient(135deg, #f97316 0%, #ea580c 100%)",
-                    color: "#fff",
-                    fontSize: "0.75rem",
-                    fontWeight: "700",
-                    padding: "2px 8px",
-                    borderRadius: "12px",
-                    minWidth: "18px",
-                    textAlign: "center",
-                    boxShadow: "0 2px 10px rgba(234, 88, 12, 0.5)",
-                  }}
-                >
-                  {totalCartCount}
-                </span>
-              )}
-            </Link>
-          </li>
-
           {user ? (
             <>
+              <li>
+                <Link
+                  to="/"
+                  className={isActive("/") ? "active" : ""}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/shop"
+                  className={isActive("/shop") ? "active" : ""}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Shop
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/cart"
+                  className={isActive("/cart") ? "active" : ""}
+                  onClick={() => setMobileMenuOpen(false)}
+                  style={{ display: "flex", alignItems: "center", gap: "6px" }}
+                >
+                  <span>Cart</span>
+                  {totalCartCount > 0 && (
+                    <span
+                      style={{
+                        background: "linear-gradient(135deg, #f97316 0%, #ea580c 100%)",
+                        color: "#fff",
+                        fontSize: "0.75rem",
+                        fontWeight: "700",
+                        padding: "2px 8px",
+                        borderRadius: "12px",
+                        minWidth: "18px",
+                        textAlign: "center",
+                        boxShadow: "0 2px 10px rgba(234, 88, 12, 0.5)",
+                      }}
+                    >
+                      {totalCartCount}
+                    </span>
+                  )}
+                </Link>
+              </li>
+
               <li>
                 <Link
                   to="/profile"
@@ -298,21 +300,30 @@ const Navbar = () => {
             </>
           ) : (
             <>
-              <li>
-                <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
-                  Login
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/register"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="btn"
-                  style={{ padding: "8px 18px", fontSize: "0.9rem" }}
-                >
-                  Sign Up
-                </Link>
-              </li>
+              {!isLoginPage && (
+                <li>
+                  <Link
+                    to="/login"
+                    className={isRegisterPage ? "btn" : ""}
+                    style={isRegisterPage ? { padding: "8px 18px", fontSize: "0.9rem" } : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Login
+                  </Link>
+                </li>
+              )}
+              {!isRegisterPage && (
+                <li>
+                  <Link
+                    to="/register"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="btn"
+                    style={{ padding: "8px 18px", fontSize: "0.9rem" }}
+                  >
+                    Sign Up
+                  </Link>
+                </li>
+              )}
             </>
           )}
         </ul>
