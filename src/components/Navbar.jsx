@@ -1,7 +1,8 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect, useCallback } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { useSelector } from "react-redux";
+import { apiUrl } from "../utils/api";
 import "../styles/navbar.css";
 
 const Navbar = () => {
@@ -10,6 +11,125 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [backendStatus, setBackendStatus] = useState({
+    state: "checking", // "checking" | "online" | "degraded" | "offline"
+    latencyMs: null,
+    detail: "Checking backend connection...",
+  });
+
+  const checkBackendStatus = useCallback(async (signal) => {
+    const start = performance.now();
+    setBackendStatus((prev) => ({
+      ...prev,
+      state: "checking",
+      detail: "Checking backend connection...",
+    }));
+
+    const fetchJsonWithTimeout = async (endpoint) => {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+      const onParentAbort = () => controller.abort();
+      if (signal) {
+        if (signal.aborted) {
+          clearTimeout(timeoutId);
+          throw new DOMException("Aborted", "AbortError");
+        }
+        signal.addEventListener("abort", onParentAbort, { once: true });
+      }
+
+      try {
+        const res = await fetch(apiUrl(endpoint), {
+          method: "GET",
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        const contentType = res.headers.get("content-type") || "";
+        const isJson = contentType.includes("application/json");
+        const data = isJson ? await res.json().catch(() => null) : null;
+        return { res, isJson, data };
+      } finally {
+        clearTimeout(timeoutId);
+        if (signal) signal.removeEventListener("abort", onParentAbort);
+      }
+    };
+
+    try {
+      let { res, isJson, data } = await fetchJsonWithTimeout("/api/health");
+
+      // Fallback for backend deployments without /api/health yet
+      if (res.status === 404) {
+        ({ res, isJson, data } = await fetchJsonWithTimeout("/api/payment/config"));
+      }
+
+      const latencyMs = Math.round(performance.now() - start);
+
+      // Guard against SPA HTML rewrites returning 200 OK when VITE_API_URL is unset
+      if (!isJson) {
+        setBackendStatus({
+          state: "offline",
+          latencyMs: null,
+          detail: "API returned non-JSON response (check VITE_API_URL) — click to retry",
+        });
+        return;
+      }
+
+      if (res.ok && data?.database !== "disconnected") {
+        setBackendStatus({
+          state: "online",
+          latencyMs,
+          detail: `Backend online (${latencyMs}ms) • DB connected — click to refresh`,
+        });
+      } else if (data?.server === "online" || res.status === 503) {
+        setBackendStatus({
+          state: "degraded",
+          latencyMs,
+          detail: `Server reachable (${latencyMs}ms), database disconnected — click to retry`,
+        });
+      } else {
+        setBackendStatus({
+          state: "offline",
+          latencyMs: null,
+          detail: `Backend error (${res.status}) — click to retry`,
+        });
+      }
+    } catch (err) {
+      if (err.name === "AbortError" && signal?.aborted) return;
+      setBackendStatus({
+        state: "offline",
+        latencyMs: null,
+        detail:
+          err.name === "AbortError"
+            ? "Backend waking up or timed out — click to retry"
+            : "Backend offline or unreachable — click to retry",
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    checkBackendStatus(controller.signal);
+
+    const intervalId = setInterval(() => {
+      checkBackendStatus(controller.signal);
+    }, 45000);
+
+    const handleOnline = () => checkBackendStatus(controller.signal);
+    window.addEventListener("online", handleOnline);
+
+    return () => {
+      controller.abort();
+      clearInterval(intervalId);
+      window.removeEventListener("online", handleOnline);
+    };
+  }, [checkBackendStatus]);
+
+  const statusLabels = {
+    checking: "Checking...",
+    online: "API Live",
+    degraded: "DB Issue",
+    offline: "API Offline",
+  };
 
   const totalCartCount = cartItems.reduce(
     (acc, item) => acc + (item.qty || item.quantity || 1),
@@ -26,7 +146,7 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        {/* Brand */}
+        {/* Brand & Backend Connectivity Status */}
         <div className="navbar-brand">
           <Link to="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
             <img
@@ -45,6 +165,20 @@ const Navbar = () => {
               Shop<span style={{ color: "#f97316" }}>Nest</span>
             </span>
           </Link>
+
+          <button
+            type="button"
+            className={`backend-status-pill ${backendStatus.state}`}
+            onClick={() => checkBackendStatus()}
+            title={backendStatus.detail}
+            aria-label={backendStatus.detail}
+          >
+            <span className="status-dot" />
+            <span className="status-text">{statusLabels[backendStatus.state]}</span>
+            {backendStatus.state === "online" && backendStatus.latencyMs !== null && (
+              <span className="status-latency">{backendStatus.latencyMs}ms</span>
+            )}
+          </button>
         </div>
 
         {/* Mobile Hamburger Toggle */}
